@@ -34,17 +34,17 @@ void pmic_i2c_dma_rx_callback_handler(void) {          // 인터럽트 발생하
         //   SpiEepromTask을 깨움
 
         if (uv_ov_reg.bits.bucka_uv) {
-            event.dtc_code = 0x0C1234;         // OBD-2 코드가 C1234로 가정 (C : Chassis. 브레이크 시스템)
+            event.dtc_code = DTC_PMIC_BUCKA_UNDER_VOLTAGE;
             osMessageQueuePut(dtcProcessingQueueHandle, &event, 0U, 0U);
             g_SystemState = SYS_STATE_FAULT;
         }
         if (oc_reg.bits.bucka_oc) {
-            event.dtc_code = 0x0C1235;
+            event.dtc_code = DTC_PMIC_BUCKA_OVER_CURRENT;
             osMessageQueuePut(dtcProcessingQueueHandle, &event, 0U, 0U);
             g_SystemState = SYS_STATE_FAULT;
         }
         if (temp_reg.bits.pmic_temp_shutdown) {
-            event.dtc_code = 0x0C1236;
+            event.dtc_code = DTC_PMIC_THERMAL_SHUTDOWN;
             osMessageQueuePut(dtcProcessingQueueHandle, &event, 0U, 0U);
             g_SystemState = SYS_STATE_FAULT;
         }

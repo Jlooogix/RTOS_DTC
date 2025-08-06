@@ -6,6 +6,10 @@
 #include <stdbool.h>
 
 #define PMIC_SLAVE_ADDRESS (0x60<<1)
+// Fault DTC code를 매크로 처리
+#define DTC_PMIC_BUCKA_UNDER_VOLTAGE    0x0C1234  // BUCKA UV 오류
+#define DTC_PMIC_BUCKA_OVER_CURRENT     0x0C1235  // BUCKA OC 오류
+#define DTC_PMIC_THERMAL_SHUTDOWN       0x0C1236  // PMIC 과열로 인한 셧다운
 
 typedef enum {
     REGISTER_UV_OV_STATUS = 0x07,
